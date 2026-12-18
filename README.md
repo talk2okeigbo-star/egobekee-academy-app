@@ -1,81 +1,22 @@
-# Ego Bekee Academy App
+# Ego Bekee Academy — Two Apps
 
-Official app repository for **Ego Bekee Academy** (Egobekee Academy),
-Arochukwu, Abia State, Nigeria — https://egobekeeacademy.com/
+Official Android app repository for **Ego Bekee Academy** (Egobekee Academy), Arochukwu, Abia State, Nigeria — https://egobekeeacademy.com/
 
-This repo builds and releases the academy's Android app. The app is a
-**Trusted Web Activity (TWA)** wrapping the academy's installable web app
-(PWA), so students, staff and parents get the full website and portal —
-admissions, student/staff/parent login, results and performance, hostel,
-certificates, news and email login — in one installable app that always
-shows the latest website content.
+There are exactly two academy apps:
 
-## Install the app
+1. **Academy App** (`egobekee-academy.apk`, v1.0.1) — portal, registration, results, fixtures, hostel, admission letters, certificates and academy news for students, staff and parents.
+2. **Email App** (`egobekee-email.apk`, v1.0.0) — academy email for students and staff with an `@egobekeeacademy.com` mailbox.
 
-### Option 1 — Install the Web App (available now, no download file)
+## Download
 
-1. Open https://egobekeeacademy.com/ in Chrome on Android.
-2. Tap **Install Web App** in the "Get the Apps" section on the homepage
-   (or Chrome menu → **Install app / Add to Home screen**).
-3. iPhone/iPad: Safari → Share → **Add to Home Screen**.
+- Website download page: https://egobekeeacademy.com/download-app/
+- Latest GitHub release: https://github.com/talk2okeigbo-star/egobekee-academy-app/releases/latest
 
-### Option 2 — Download the Android APK (GitHub Releases)
+Download an APK, open it on Android, and allow installation from your browser when Android asks. Only install the apps from this official repo or the academy website.
 
-Signed APKs are published on this repo's **Releases** page:
+## Source
 
-`https://github.com/<OWNER>/egobekee-academy-app/releases/latest`
+- `egobekee-app-email-1.1.0.zip` in the v1.1.0-two-apps release is the WordPress Two Apps plugin source package.
+- Existing app configuration and build files remain in this repository (`twa-manifest.json`, `app/`, `docs/`, `.github/`).
 
-Download `egobekee-academy-<version>.apk`, open it, and allow installs
-from your browser when Android asks. Only ever install the APK from this
-official repo / the academy website. See [RELEASES.md](RELEASES.md).
-
-### Gmail app
-
-Students and staff with `@egobekeeacademy.com` mailboxes should use the
-official Gmail app from Google Play:
-
-https://play.google.com/store/apps/details?id=com.google.android.gm
-
-We deliberately **do not host a Gmail APK** here or on the website: Gmail
-is Google's proprietary app, redistributing its APK is not licensed, and
-sideloaded copies go stale and are a malware risk. The academy website's
-"Get the Apps" section links to the official Play listing and to the
-Egobekee Email Login page.
-
-## Repository layout
-
-| Path | Purpose |
-| --- | --- |
-| `twa-manifest.json` | Bubblewrap/TWA configuration (package, host, icons, colours) |
-| `.github/workflows/build-android.yml` | GitHub Actions build: signed AAB + APK, uploaded as artifacts / release assets |
-| `app/icons/` | App icons (192, 512, maskable 512, Apple touch) |
-| `well-known/assetlinks.template.json` | Template for `/.well-known/assetlinks.json` on the website |
-| `RELEASES.md` | How releases are published and linked from the website |
-| `SECURITY.md` | Signing-key custody and secret-handling rules |
-| `docs/BUILDING.md` | Local Bubblewrap build instructions |
-
-## App identity
-
-- Package name: `com.egobekeeacademy.app`
-- Host: `egobekeeacademy.com`
-- Web manifest: `https://egobekeeacademy.com/manifest.json`
-- Start URL: `https://egobekeeacademy.com/`
-- Theme colour: `#00693c`
-
-## Building
-
-CI builds on every version tag (`v*`) and on manual dispatch — see
-`.github/workflows/build-android.yml`. Signing uses GitHub Actions secrets
-(names only in this repo, never values): `KEYSTORE_BASE64`,
-`KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. See
-[SECURITY.md](SECURITY.md) before creating or rotating keys.
-
-Local build: see [docs/BUILDING.md](docs/BUILDING.md).
-
-## Notes
-
-- The PWA content updates from the website automatically; a new APK is
-  only needed for icon/name/package changes or Play Store requirements.
-- Portal, results and registration always need an internet connection.
-- Academy mailboxes are for students and staff only; parents use their
-  personal email.
+No secrets or credentials are included in this repository or its releases. Sign in with your own academy account after installing. See [SECURITY.md](SECURITY.md) and [RELEASES.md](RELEASES.md).
